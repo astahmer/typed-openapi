@@ -2,11 +2,26 @@
 
 Generate a Typescript API client from an OpenAPI spec
 
-See [the documentation](https://typed-openapi-docs.vercel.app/) or try [the online playground](https://typed-openapi-astahmer.vercel.app/).
+See [the documentation](https://typed-openapi-docs.vercel.app/) or try [the online playground](https://typed-openapi-web.vercel.app/).
 
 ![typed-openapi playground screenshot](./docs/public/playground-screenshot.png)
 
 [![pkg.pr.new](https://pkg.pr.new/badge/astahmer/typed-openapi)](https://pkg.pr.new/~/astahmer/typed-openapi)
+
+## Quick start
+
+```sh
+npx typed-openapi petstore.yaml --default-fetcher
+# writes petstore.yaml.client.ts (types + client) and api.client.ts (a fetch-based fetcher)
+```
+
+```ts
+import { createApi } from "./api.client.ts";
+
+const api = createApi("https://petstore3.swagger.io/api/v3");
+const pet = await api.get("/pet/{petId}", { path: { petId: 1 } });
+pet.name; // string, typed from the spec
+```
 
 ## Features
 
