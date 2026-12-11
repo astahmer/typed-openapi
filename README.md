@@ -501,5 +501,4 @@ Package tests live under `packages/typed-openapi/tests/`:
 | `tstyche/`       | Per-runtime + Effect client type suites               |
 | `samples/`       | OpenAPI fixtures (including `samples/github-issues/`) |
 
-When you're done with your changes, please run `pnpm changeset` in the root of the repo and follow the instructions
-described [here](https://github.com/changesets/changesets/blob/main/docs/intro-to-using-changesets.md).
+For changes that need a release note, run `pnpm changeset` from the repository root and follow the prompts. See the [Changesets documentation](https://github.com/changesets/changesets) for context.
